@@ -1970,3 +1970,43 @@ html,body{overflow-x:clip}
 
 .mw-svg .ha-zones{mix-blend-mode:screen}
 .mw-credit{margin:10px 0 0;font-size:12.5px}
+
+/* ---- anatomical nervous-system figure (v2) ---- */
+.ns-figure{max-width:380px}
+.ns-body{fill:rgba(233,236,238,.018);stroke:#323B44;stroke-width:1.1;stroke-linejoin:round}
+.ns-spine{fill:rgba(233,236,238,.03);stroke:#2C353D;stroke-width:.55;stroke-linejoin:round}
+.ns-cordf{fill:#6A7680;transition:fill .6s var(--ease)}
+.ns-root{fill:none;stroke:#56616B;stroke-width:.55;stroke-linecap:round;transition:stroke .6s var(--ease)}
+.ns-cauda{fill:none;stroke:#56616B;stroke-width:.4;stroke-linecap:round;transition:stroke .6s var(--ease)}
+.ns-ic{fill:none;stroke:#3A444E;stroke-width:.6;stroke-linecap:round;transition:stroke .6s var(--ease)}
+.ns-twig{stroke-width:.5}
+.ns-hemi{stroke-width:1}
+.ns-gyri{stroke-width:.55}
+.ns-stem{stroke-width:.8}
+.ns-lens{fill:#0F1418;stroke:#323B44;stroke-width:1;transition:stroke .6s var(--ease)}
+.ns-lens-line{fill:none;stroke:#323B44;stroke-width:.8;stroke-dasharray:2 3;transition:stroke .6s var(--ease)}
+.ns-lhemi{fill:#161C22;transition:fill .6s var(--ease)}
+.ns-lhemi-o{fill:none;stroke:#7A8690;stroke-width:.9;stroke-linejoin:round;transition:stroke .6s var(--ease)}
+.ns-lgyri{fill:none;stroke:#56616B;stroke-width:.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s var(--ease)}
+.ns-lsulc{fill:#4A5560;transition:fill .6s var(--ease)}
+.ns-cbl{fill:#14191E}
+.ns-folia{fill:#3E4852;transition:fill .6s var(--ease)}
+.ns-cbl-o{fill:none;stroke:#6A7680;stroke-width:.8;transition:stroke .6s var(--ease)}
+.ns-lstem{fill:#14191E;stroke:#6A7680;stroke-width:.8;transition:stroke .6s var(--ease)}
+.ns-svg[data-focus="brain"] .ns-lens,.ns-svg[data-focus="brain"] .ns-lens-line{stroke:rgba(126,155,255,.6)}
+.ns-svg[data-focus="brain"] .ns-lhemi{fill:#18203A}
+.ns-svg[data-focus="brain"] .ns-lhemi-o,.ns-svg[data-focus="brain"] .ns-cbl-o,.ns-svg[data-focus="brain"] .ns-lstem{stroke:var(--cobalt)}
+.ns-svg[data-focus="brain"] .ns-lgyri{stroke:#6F86D6}
+.ns-svg[data-focus="brain"] .ns-lsulc,.ns-svg[data-focus="brain"] .ns-folia{fill:#6F86D6}
+.ns-svg[data-focus="cord"] .ns-cordf{fill:var(--cobalt)}
+.ns-svg[data-focus="cord"] .ns-root{stroke:var(--cobalt)}
+.ns-svg[data-focus="cord"] .ns-spine{stroke:#3E4A6A}
+.ns-svg[data-focus="nerves"] .ns-ic{stroke:#5C6FB0}
+.ns-flow{stroke-width:1.6}
+/* ---- body map figure (v2) ---- */
+.bm-body{fill:#161B20;stroke:#4A5560;stroke-width:1.2;stroke-linejoin:round}
+.bm-brain{stroke-width:.8}
+.bm-cord{fill:rgba(126,155,255,.55);stroke:none}
+.bm-cauda{fill:none;stroke:rgba(126,155,255,.4);stroke-width:.4}
+.bm-nerves{stroke-width:1}
+.bm-svg{max-width:500px}

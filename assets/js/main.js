@@ -166,109 +166,58 @@
   });
 
   /* =================================================================
-     Neural network canvas: nerve cells that fire signals.
-     Signals hop from cell to cell; the cursor or a tap sets them off.
+     Background dot grid: each dot drifts a little around its place;
+     dots near the cursor ease aside and brighten slightly.
      ================================================================= */
   function neural() {
     var canvas = document.querySelector('canvas.neural-page');
     if (!canvas || !canvas.getContext) return;
-    var home = document.body.classList.contains('page-home');
     var ctx = canvas.getContext('2d');
-    var W = 0, H = 0, nodes = [], pulses = [], raf = null, last = 0, spawnT = 0;
-    var LINK = 140, LINE_A = home ? .12 : .09;
-    var pointer = { x: -9999, y: -9999, on: false };
-    var hint = document.querySelector('.hint-text');
-    if (hint && !canHover) hint.textContent = 'Tap anywhere to fire a signal';
+    var GAP = 30, R = 1, REACH = 130, PUSH = 5, WANDER = 1.2;
+    var W = 0, H = 0, dots = [], raf = null;
+    var pointer = { x: -9999, y: -9999, k: 0, on: false };
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var nw = window.innerWidth, nh = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      if (nodes.length && W && H) {
-        var sx = nw / W, sy = nh / H;
-        nodes.forEach(function (n) { n.x *= sx; n.y *= sy; });
-      }
-      W = nw; H = nh;
+      W = window.innerWidth; H = Math.max(window.innerHeight, document.documentElement.clientHeight);
       canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!nodes.length) {
-        var n = Math.round(clamp(W * H / (home ? 9500 : 12000), W < 700 ? 46 : 40, 130));
-        for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .16, r: .9 + Math.random() * 1.4, glow: 0 });
+      dots = [];
+      var ox = (W % GAP) / 2 + GAP / 2, oy = (H % GAP) / 2 + GAP / 2;
+      for (var y = oy; y < H; y += GAP) for (var x = ox; x < W; x += GAP) {
+        dots.push({ x: x, y: y, ph: Math.random() * 6.283, sp: .00018 + Math.random() * .00016, ph2: Math.random() * 6.283 });
       }
-      if (reduce || !raf) draw();
+      draw(performance.now());
     }
-    function neighbours(a, ex) {
-      var out = [];
-      for (var i = 0; i < nodes.length; i++) { var b = nodes[i]; if (b === a || b === ex) continue; var dx = a.x - b.x, dy = a.y - b.y; if (dx * dx + dy * dy < LINK * LINK) out.push(b); }
-      return out;
-    }
-    function fire(a, from, gen) {
-      if (!a || pulses.length > 70) return;
-      var nb = neighbours(a, from); if (!nb.length) return;
-      pulses.push({ a: a, b: nb[(Math.random() * nb.length) | 0], t: 0, speed: .0016 + Math.random() * .0012, gen: gen || 0 });
-      a.glow = 1;
-    }
-    function nearest(x, y) { var best = null, bd = Infinity; nodes.forEach(function (n) { var d = (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y); if (d < bd) { bd = d; best = n; } }); return best; }
-    function step(dt) {
-      nodes.forEach(function (n) {
-        if (pointer.on) { var dx = pointer.x - n.x, dy = pointer.y - n.y, d2 = dx * dx + dy * dy; if (d2 < 40000 && d2 > 1) { var k = .00018 * dt / Math.sqrt(d2); n.vx += dx * k; n.vy += dy * k; } }
-        n.vx *= .985; n.vy *= .985;
-        if (Math.hypot(n.vx, n.vy) < .05) { n.vx += (Math.random() - .5) * .02; n.vy += (Math.random() - .5) * .02; }
-        n.x += n.vx * dt * .06; n.y += n.vy * dt * .06;
-        if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1;
-        n.x = clamp(n.x, 0, W); n.y = clamp(n.y, 0, H);
-        n.glow = Math.max(0, n.glow - dt * .0016);
-      });
-      spawnT += dt;
-      if (spawnT > (home ? 420 : 650)) { spawnT = 0; fire(nodes[(Math.random() * nodes.length) | 0], null, 0); }
-      for (var i = pulses.length - 1; i >= 0; i--) {
-        var p = pulses[i]; p.t += p.speed * dt;
-        if (p.t >= 1) { pulses.splice(i, 1); p.b.glow = 1; if (p.gen < 5 && Math.random() < .62) fire(p.b, p.a, p.gen + 1); }
-      }
-    }
-    function draw() {
-      ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
-      for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
-        for (var j2 = i + 1; j2 < nodes.length; j2++) {
-          var b = nodes[j2], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-          if (d2 < LINK * LINK) { ctx.strokeStyle = 'rgba(233,236,238,' + ((1 - Math.sqrt(d2) / LINK) * LINE_A).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      var px = pointer.x, py = pointer.y, pk = pointer.k, R2 = REACH * REACH;
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i], x = d.x, y = d.y, a = .085, near = 0;
+        if (!reduce) { x += Math.sin(t * d.sp + d.ph) * WANDER; y += Math.cos(t * d.sp * .8 + d.ph2) * WANDER; }
+        if (pk > 0) {
+          var dx = x - px, dy = y - py, q = dx * dx + dy * dy;
+          if (q < R2 && q > .01) {
+            var dist = Math.sqrt(q); near = (1 - dist / REACH) * pk; var f = near * near * PUSH / dist;
+            x += dx * f; y += dy * f;
+          }
         }
+        if (near > .02) ctx.fillStyle = 'rgba(' + Math.round(233 - 107 * near) + ',' + Math.round(236 - 81 * near) + ',' + Math.round(238 + 17 * near) + ',' + (a + near * .16).toFixed(3) + ')';
+        else ctx.fillStyle = 'rgba(233,236,238,' + a + ')';
+        ctx.fillRect(x - R, y - R, R * 2, R * 2);
       }
-      if (pointer.on) nodes.forEach(function (n) {
-        var d = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-        if (d < 170) { ctx.strokeStyle = 'rgba(126,155,255,' + ((1 - d / 170) * .4).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(n.x, n.y); ctx.stroke(); }
-      });
-      pulses.forEach(function (p) {
-        var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-        var g = ctx.createLinearGradient(p.a.x, p.a.y, x, y);
-        g.addColorStop(0, 'rgba(126,155,255,0)'); g.addColorStop(1, 'rgba(126,155,255,.75)');
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(p.a.x, p.a.y); ctx.lineTo(x, y); ctx.stroke();
-        ctx.fillStyle = 'rgba(126,155,255,.18)'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.283); ctx.fill();
-        ctx.fillStyle = '#AFC0FF'; ctx.beginPath(); ctx.arc(x, y, 2, 0, 6.283); ctx.fill();
-      });
-      ctx.lineWidth = 1;
-      nodes.forEach(function (n) {
-        if (n.glow > 0) { ctx.fillStyle = 'rgba(126,155,255,' + (n.glow * .22).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 7 * n.glow, 0, 6.283); ctx.fill(); }
-        ctx.fillStyle = n.glow > .05 ? 'rgba(175,192,255,' + (.45 + n.glow * .55).toFixed(3) + ')' : 'rgba(233,236,238,.4)';
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.283); ctx.fill();
-      });
     }
-    function loop(t) { var dt = last ? Math.min(t - last, 50) : 16; last = t; step(dt); draw(); raf = requestAnimationFrame(loop); }
-    function start() { if (!raf && !reduce && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+    function loop(t) {
+      pointer.k += ((pointer.on ? 1 : 0) - pointer.k) * .08;
+      draw(t); raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!raf && !reduce && !document.hidden) raf = requestAnimationFrame(loop); }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-    var moveFire = 0;
     document.addEventListener('pointermove', function (e) {
       pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = e.pointerType === 'mouse';
-      var now = performance.now();
-      if (pointer.on && now - moveFire > 160) { moveFire = now; fire(nearest(e.clientX, e.clientY), null, 2); }
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { pointer.on = false; });
-    document.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('a, button, input, label, .panel, .card, .dest, .site-header, .site-footer, .toc, .urgent')) return;
-      var n = nearest(e.clientX, e.clientY); for (var k = 0; k < 5; k++) fire(n, null, 0);
-      if (reduce) draw();
-    });
+    document.documentElement.addEventListener('pointerleave', function () { pointer.on = false; });
     resize();
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 120); });
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
@@ -763,9 +712,10 @@
       var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       var m = svg.getScreenCTM(); if (!m) return null;
       var q = pt.matrixTransform(m.inverse());
-      if (Math.pow((q.x - 180) / 78, 2) + Math.pow((q.y - 74) / 66, 2) <= 1) return 'brain';
-      if (Math.abs(q.x - 180) < 16 && q.y > 126 && q.y < 410) return 'cord';
-      if (q.y > 126 && q.x > 60 && q.x < 300) return 'nerves';
+      if (Math.pow((q.x - 180) / 25, 2) + Math.pow((q.y - 46) / 32, 2) <= 1) return 'brain';
+      if (Math.pow(q.x - 302, 2) + Math.pow(q.y - 64, 2) <= 52 * 52) return 'brain';
+      if (Math.abs(q.x - 180) < 9 && q.y > 73 && q.y < 315) return 'cord';
+      if (q.y > 73 && q.y < 606 && q.x > 20 && q.x < 340) return 'nerves';
       return null;
     }
     var lastPart = null;
