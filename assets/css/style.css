@@ -444,6 +444,18 @@ html[data-theme="dark"] .th-dark{display:block}
   body{background:#fff;color:#000}
 }
 
+
+/* drawings beside the text they explain */
+.figs{display:grid;gap:28px clamp(24px,4vw,48px);margin:36px 0 8px;align-items:end}
+.figs figure{margin:0}
+.figs img{width:auto;height:auto;max-width:100%;max-height:300px;margin:0}
+.figs figcaption{font-size:16px;line-height:1.45;color:var(--steel);margin-top:14px;max-width:46ch}
+.figs-1 img{max-height:340px}
+.figs-2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.figs-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs-4 img{max-height:170px}
+.figs-4 figcaption{color:var(--chalk);font-weight:600}
+@media (max-width:640px){.figs-2{grid-template-columns:minmax(0,1fr)}.figs-4{grid-template-columns:repeat(2,minmax(0,1fr))}.figs-4 img{max-height:140px}}
 /* Interactive figures and printable cards */
 @keyframes cue{0%{top:-40%}100%{top:110%}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(126,155,255,.45)}70%,100%{box-shadow:0 0 0 12px rgba(126,155,255,0)}}

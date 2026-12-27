@@ -26,7 +26,7 @@ assets/css/style.css    All styling, including the colour palette
 assets/js/main.js       Figures, search and card printing
 assets/js/search-index.js  The search index (all pages and glossary terms)
 assets/img/             Logo, favicon, portrait, social preview image
-assets/img/atlas/       One drawing per page in two versions, -light and -dark (Insula library 3.1; BodyParts3D, CC BY 4.0)
+assets/img/atlas/       One drawing per page in two versions, -light and -dark (Insula library 3.2; BodyParts3D, CC BY 4.0)
 
 robots.txt              For search engines, with the sitemap address
 sitemap.xml             List of every page, for search engines
