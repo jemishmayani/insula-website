@@ -1,4 +1,4 @@
-/* Insula Neurosciences: motion and interaction.
+/* Insula Neurosciences: interaction.
    Every page still works without this file; it only adds enhancements.
    All motion respects the "reduce motion" accessibility setting. */
 (function () {
@@ -11,23 +11,7 @@
   var easeInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
 
-  /* ---------- split headings into words (runs before paint to avoid a flash) ---------- */
-  function splitHeadings() {
-    document.querySelectorAll('[data-split]').forEach(function (el) {
-      if (el.classList.contains('split')) return;
-      var text = el.textContent.replace(/\s+/g, ' ').trim();
-      el.setAttribute('aria-label', text);
-      el.innerHTML = text.split(' ').map(function (w, i) {
-        var safe = w.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + safe + '</span></span>';
-      }).join(' ');
-      el.classList.add('split');
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
-    splitHeadings();
-
     /* ---------- footer year ---------- */
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -40,71 +24,6 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); }
       });
-    }
-
-    /* ---------- header border + scroll progress ---------- */
-    var header = document.querySelector('.site-header');
-    var bar = document.querySelector('.scroll-progress span');
-    var ticking = false;
-    var onScroll = function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY;
-        if (header) header.classList.toggle('scrolled', y > 8);
-        if (bar) {
-          var max = document.documentElement.scrollHeight - window.innerHeight;
-          bar.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')';
-        }
-        ticking = false;
-      });
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-
-    /* ---------- reveal, stagger, split headings, thread ---------- */
-    document.querySelectorAll('.stagger').forEach(function (g) {
-      Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i); });
-    });
-    var watched = document.querySelectorAll('.reveal, .stagger, [data-split], .thread');
-    if ('IntersectionObserver' in window && !reduce) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      watched.forEach(function (el) { io.observe(el); });
-    } else {
-      watched.forEach(function (el) { el.classList.add('in'); });
-    }
-
-    /* ---------- cursor spotlight on cards ---------- */
-    if (canHover && !reduce) {
-      document.addEventListener('pointermove', function (e) {
-        var c = e.target.closest && e.target.closest('.card, .dest');
-        if (!c) return;
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      }, { passive: true });
-    }
-
-    /* ---------- soft page transitions ---------- */
-    if (!reduce) {
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href]');
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        if (a.target === '_blank' || a.hasAttribute('download')) return;
-        var url;
-        try { url = new URL(a.href, location.href); } catch (err) { return; }
-        if (!/^(https?|file):$/.test(url.protocol) || url.origin !== location.origin) return;
-        if (url.pathname === location.pathname && url.search === location.search) return;
-        e.preventDefault();
-        root.classList.add('leaving');
-        setTimeout(function () { location.href = a.href; }, 200);
-      });
-      window.addEventListener('pageshow', function () { root.classList.remove('leaving'); });
     }
 
     /* ---------- "On this page" highlight ---------- */
@@ -135,7 +54,7 @@
       var apply = function () {
         var q = input.value.trim().toLowerCase(), shown = 0;
         cards.forEach(function (c) {
-          var ok = (area === 'all' || c.dataset.area === area) && (!q || c.dataset.search.indexOf(q) !== -1);
+          var ok = (area === 'all' || c.dataset.area === area) && q.split(/\s+/).every(function (w) { return c.dataset.search.indexOf(w) !== -1; });
           c.hidden = !ok; if (ok) shown++;
         });
         groups.forEach(function (g) { g.hidden = !g.querySelector('.cond-card:not([hidden])'); });
@@ -151,78 +70,13 @@
       });
     }
 
-    neural();
     document.querySelectorAll('[data-morph]').forEach(morphWidget);
-    var curLink = document.querySelector('.site-nav a[aria-current="page"]');
-    if (curLink) {
-      var setW = function () { curLink.style.setProperty('--w', (curLink.offsetWidth - 22) + 'px'); };
-      setW(); window.addEventListener('resize', setW);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setW);
-    }
     nervousSystem();
     document.querySelectorAll('[data-disc]').forEach(discWidget);
-    insula();
-    counters();
+    atlas();
+    peek();
+    themeSwitch();
   });
-
-  /* =================================================================
-     Background dot grid: each dot drifts a little around its place;
-     dots near the cursor ease aside and brighten slightly.
-     ================================================================= */
-  function neural() {
-    var canvas = document.querySelector('canvas.neural-page');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var GAP = 30, R = 1, REACH = 130, PUSH = 5, WANDER = 1.2;
-    var W = 0, H = 0, dots = [], raf = null;
-    var pointer = { x: -9999, y: -9999, k: 0, on: false };
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dots = [];
-      var ox = (W % GAP) / 2 + GAP / 2, oy = (H % GAP) / 2 + GAP / 2;
-      for (var y = oy; y < H; y += GAP) for (var x = ox; x < W; x += GAP) {
-        dots.push({ x: x, y: y, ph: Math.random() * 6.283, sp: .00018 + Math.random() * .00016, ph2: Math.random() * 6.283 });
-      }
-      draw(performance.now());
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, W, H);
-      var px = pointer.x, py = pointer.y, pk = pointer.k, R2 = REACH * REACH;
-      for (var i = 0; i < dots.length; i++) {
-        var d = dots[i], x = d.x, y = d.y, a = .085, near = 0;
-        if (!reduce) { x += Math.sin(t * d.sp + d.ph) * WANDER; y += Math.cos(t * d.sp * .8 + d.ph2) * WANDER; }
-        if (pk > 0) {
-          var dx = x - px, dy = y - py, q = dx * dx + dy * dy;
-          if (q < R2 && q > .01) {
-            var dist = Math.sqrt(q); near = (1 - dist / REACH) * pk; var f = near * near * PUSH / dist;
-            x += dx * f; y += dy * f;
-          }
-        }
-        if (near > .02) ctx.fillStyle = 'rgba(' + Math.round(233 - 107 * near) + ',' + Math.round(236 - 81 * near) + ',' + Math.round(238 + 17 * near) + ',' + (a + near * .16).toFixed(3) + ')';
-        else ctx.fillStyle = 'rgba(233,236,238,' + a + ')';
-        ctx.fillRect(x - R, y - R, R * 2, R * 2);
-      }
-    }
-    function loop(t) {
-      pointer.k += ((pointer.on ? 1 : 0) - pointer.k) * .08;
-      draw(t); raf = requestAnimationFrame(loop);
-    }
-    function start() { if (!raf && !reduce && !document.hidden) raf = requestAnimationFrame(loop); }
-    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-    document.addEventListener('pointermove', function (e) {
-      pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = e.pointerType === 'mouse';
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', function () { pointer.on = false; });
-    resize();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 120); });
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    start();
-  }
 
   /* shared: morph SVG paths between two shapes with the same structure */
   var NUM = /-?\d*\.?\d+/g;
@@ -832,58 +686,73 @@
   }
 
   /* =================================================================
-     Insula: the folds part as you scroll, or when tapped.
+     Home: the folds over the insula open once on load, then on request.
      ================================================================= */
-  function insula() {
-    var sec = document.querySelector('[data-insula]');
-    if (!sec) return;
-    var fig = sec.querySelector('.insula-figure');
-    var cur = 0, forced = null, raf = null, paths = prepPaths(fig);
-    function targetP() {
-      if (forced !== null) return forced;
-      if (reduce) return 1;
-      var r = fig.getBoundingClientRect(), vh = window.innerHeight;
-      return clamp((vh * .85 - r.top) / (vh * .55), 0, 1);
-    }
-    function tick() {
-      var t = targetP();
-      cur += (t - cur) * .12;
-      if (Math.abs(t - cur) < .002) cur = t;
-      fig.style.setProperty('--p', cur.toFixed(4));
-      morphPaths(paths, { p: easeInOut(cur) });
-      raf = cur === t ? null : requestAnimationFrame(tick);
-    }
-    var kick = function () { if (!raf) raf = requestAnimationFrame(tick); };
-    window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', kick);
-    fig.addEventListener('click', function () {
-      forced = cur > .5 ? 0 : 1;
-      fig.setAttribute('aria-pressed', String(forced === 1));
-      kick();
-    });
-    kick();
+  function atlas() {
+    var fig = document.querySelector('[data-atlas]');
+    if (!fig) return;
+    var btn = fig.querySelector('button');
+    var set = function (open) {
+      fig.classList.toggle('closed', !open);
+      btn.setAttribute('aria-pressed', String(open));
+      btn.textContent = open ? 'Close the folds' : 'Open the folds';
+    };
+    btn.hidden = false;
+    btn.addEventListener('click', function () { set(fig.classList.contains('closed')); });
+    if (reduce) { set(true); return; }
+    set(false);
+    setTimeout(function () { set(true); }, 900);
   }
 
   /* =================================================================
-     Numbers count up when they come into view.
+     Lists with a drawing beside them: show the drawing for the row
+     under the pointer or keyboard focus.
      ================================================================= */
-  function counters() {
-    var els = document.querySelectorAll('[data-count]');
-    if (!els.length || reduce || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        var el = en.target, end = +el.dataset.count, t0 = null;
-        (function f(t) {
-          if (!t0) t0 = t;
-          var k = clamp((t - t0) / 1800, 0, 1);
-          el.textContent = Math.round(end * easeOut(k));
-          if (k < 1) requestAnimationFrame(f);
-        })(performance.now());
-      });
-    }, { threshold: .6 });
-    els.forEach(function (el) { el.textContent = '0'; io.observe(el); });
+  function peek() {
+    document.querySelectorAll('[data-peek]').forEach(function (fig) {
+      var img = fig.querySelector('img'), cap = fig.querySelector('figcaption');
+      var show = function (e) {
+        var r = e.target.closest && e.target.closest('[data-plate]');
+        if (!r || img.getAttribute('src') === r.dataset.plate) return;
+        img.src = r.dataset.plate;
+        cap.textContent = r.querySelector('h3').textContent;
+      };
+      fig.parentNode.addEventListener('pointerover', show);
+      fig.parentNode.addEventListener('focusin', show);
+    });
+  }
+
+  /* =================================================================
+     Light and dark theme. The first visit follows the device setting;
+     after that the visitor's own choice is remembered in the browser.
+     ================================================================= */
+  function themeSwitch() {
+    var btn = document.querySelector('.theme-switch');
+    if (!btn) return;
+    var meta = document.querySelector('meta[name="theme-color"]'), timer = null;
+    var saved = function () { try { return localStorage.getItem('insula-theme'); } catch (e) { return null; } };
+    var apply = function (t) {
+      root.setAttribute('data-theme', t);
+      btn.setAttribute('aria-checked', String(t === 'dark'));
+      if (meta) meta.content = t === 'dark' ? '#0D1114' : '#F6F8F9';
+    };
+    var change = function (t) {
+      if (reduce) { apply(t); return; }
+      if (document.startViewTransition) { document.startViewTransition(function () { apply(t); }); return; }
+      root.classList.add('theming');
+      void root.offsetWidth;
+      apply(t);
+      clearTimeout(timer);
+      timer = setTimeout(function () { root.classList.remove('theming'); }, 600);
+    };
+    apply(root.getAttribute('data-theme') || 'light');
+    btn.addEventListener('click', function () {
+      var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('insula-theme', t); } catch (e) {}
+      change(t);
+    });
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', function (e) { if (!saved()) change(e.matches ? 'dark' : 'light'); });
   }
 })();
 
@@ -1007,7 +876,7 @@
   // search page
   var sp = document.querySelector('[data-search-page]');
   if (sp) {
-    var spi = sp.querySelector('input'), spl = document.querySelector('.search-results'), status = document.querySelector('.sr-status');
+    var spi = sp.querySelector('input'), spl = document.querySelector('main .search-results'), status = document.querySelector('.sr-status');
     var run = function () {
       var q = spi.value;
       loadIndex().then(function (ix) {

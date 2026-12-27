@@ -17,16 +17,16 @@
 <meta property="og:image" content="https://jemishmayani.github.io/insula-website/assets/img/og-image.png">
 <meta property="og:locale" content="en_IN">
 <meta name="author" content="Dr Jemish Mayani">
+<script>(function(d){var t;try{t=localStorage.getItem('insula-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})(document.documentElement)</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227c">
 </head>
 <body class="page-inner" data-root="">
-<canvas class="neural neural-page" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" id="top">
   <div class="wrap header-inner">
@@ -34,15 +34,15 @@
       <img src="assets/img/logo-mark-96.png" width="40" height="40" alt="">
       <span class="brand-text"><span class="brand-name">Insula</span> <span class="brand-sub">Neurosciences</span></span>
     </a>
+    <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span class="track"></span><span class="thumb"></span><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.8A5.8 5.8 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7Z"/></svg></button>
     <button class="search-toggle" type="button" aria-label="Search the site" data-search-open><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.7 12.7 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul><li style="--n:0"><a href="index.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M20 6a14 14 0 1 1 0 28 14 14 0 0 1 0-28M20 13a7 7 0 1 1 0 14M20 20h.01"/></svg></span><span class="nav-txt">Home</span></a></li><li style="--n:1"><a href="about.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M20 20a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM7 35c1.5-7 6.5-11 13-11s11.5 4 13 11"/></svg></span><span class="nav-txt">About</span></a></li><li style="--n:2"><a href="neurosurgery.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M20 6a14 14 0 1 1-11 23M20 13a7 7 0 1 0 7 7M20 20v14"/></svg></span><span class="nav-txt">Neurosurgery</span></a></li><li style="--n:3"><a href="spine.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M15 5h10v6H15zM14 14h12v6H14zM13 23h14v6H13zM20 32v4"/></svg></span><span class="nav-txt">Spine</span></a></li><li style="--n:4"><a href="conditions.html" aria-current="page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M9 7h22v26H9zM14 14h12M14 20h12M14 26h7"/></svg></span><span class="nav-txt">Conditions</span></a></li><li style="--n:5"><a href="resources.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M8 9c5-2 9-2 12 1 3-3 7-3 12-1v23c-5-2-9-2-12 1-3-3-7-3-12-1zM20 10v23"/></svg></span><span class="nav-txt">Patient resources</span></a></li><li class="nav-cta" style="--n:6"><a href="contact.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 40 40"><path pathLength="1" d="M6 11h28v19H6zM7 12l13 10 13-10"/></svg></span><span class="nav-txt">Contact</span></a></li></ul>
+      <ul><li><a href="conditions.html" aria-current="page">Conditions</a></li><li><a href="neurosurgery.html">Neurosurgery</a></li><li><a href="spine.html">Spine</a></li><li><a href="resources.html">Patient resources</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
   </div>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 </header>
 <div class="search-overlay" data-search-overlay hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the site">
@@ -59,24 +59,17 @@
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
+    <div class="hero-text">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Conditions</span></nav>
     
-    <h1 data-split>Conditions</h1>
+    <h1>Conditions</h1>
     <p class="lead">Plain-language guides to common brain, spine and nerve conditions: what they are, how they are diagnosed, and the treatment options.</p>
+    </div>
+    <figure class="plate"><img src="assets/img/plates/conditions.webp" width="900" height="900" alt="The brain cut down the middle, seen from the side"></figure>
   </div>
 </section>
-<div class="thread" aria-hidden="true"><span style="left:8%"></span></div>
-<section class="section section-tight cat-section"><div class="wrap">
-  <h2 class="sr-only">Browse by area</h2>
-  <div class="cat-grid"><a class="cat-tile" href="#group-brain" data-cat="brain"><span class="cat-txt"><span class="cat-name">Brain</span><span class="cat-count">11 guides</span><span class="cat-desc">Tumours, bleeds, fluid problems, strokes and injuries of the brain and skull.</span></span></a><a class="cat-tile" href="#group-spine" data-cat="spine"><span class="cat-txt"><span class="cat-name">Spine</span><span class="cat-count">8 guides</span><span class="cat-desc">Problems of the discs, bones, joints and spinal cord in the neck and back.</span></span></a><a class="cat-tile" href="#group-nerve" data-cat="nerve"><span class="cat-txt"><span class="cat-name">Nerves</span><span class="cat-count">2 guides</span><span class="cat-desc">Nerves squeezed or irritated on their way to the arms, hands and legs.</span></span></a><a class="cat-tile" href="#group-child" data-cat="child"><span class="cat-txt"><span class="cat-name">Children</span><span class="cat-count">2 guides</span><span class="cat-desc">Conditions present from birth or found in babies and young children.</span></span></a></div>
-</div></section>
-<section class="section section-tight featured" data-featured><div class="wrap">
-  <div class="section-head"><h2>Common conditions</h2><p class="section-sub">The guides people read most often.</p></div>
-  <div class="feat-grid stagger"><a class="card feat-card" href="conditions/slipped-disc.html"><span class="feat-txt"><span class="tag tag-spine">Spine</span><h3>Slipped disc and sciatica</h3><p>A disc pressing on a nerve, often causing leg pain, tingling or numbness.</p></span></a><a class="card feat-card" href="conditions/lumbar-canal-stenosis.html"><span class="feat-txt"><span class="tag tag-spine">Spine</span><h3>Lumbar canal stenosis</h3><p>Narrowing of the spinal canal in the lower back, causing leg pain when walking.</p></span></a><a class="card feat-card" href="conditions/head-injury.html"><span class="feat-txt"><span class="tag tag-brain">Brain</span><h3>Head injury</h3><p>From a mild concussion to bleeding inside the skull. Knowing the warning signs matters.</p></span></a><a class="card feat-card" href="conditions/stroke.html"><span class="feat-txt"><span class="tag tag-brain">Brain</span><h3>Stroke</h3><p>A blocked or burst blood vessel in the brain. Every minute counts.</p></span></a><a class="card feat-card" href="conditions/brain-tumours.html"><span class="feat-txt"><span class="tag tag-brain">Brain</span><h3>Brain tumours</h3><p>An abnormal growth of cells in or around the brain. Many are not cancer.</p></span></a><a class="card feat-card" href="conditions/cervical-myelopathy.html"><span class="feat-txt"><span class="tag tag-spine">Spine</span><h3>Cervical myelopathy</h3><p>Pressure on the spinal cord in the neck, causing clumsy hands and unsteady walking.</p></span></a></div>
-</div></section>
-<section class="section section-alt" id="all-conditions">
+<section class="section" id="all-conditions">
   <div class="wrap">
-    <div class="section-head"><h2>All conditions</h2></div>
     <div class="filter-bar" data-filter>
       <label class="sr-only" for="cond-search">Search conditions</label>
       <input id="cond-search" type="search" placeholder="Search, for example back pain" autocomplete="off">
@@ -84,148 +77,36 @@
         <button type="button" class="chip" data-chip="all" aria-pressed="true">All</button><button type="button" class="chip" data-chip="brain" aria-pressed="false">Brain</button><button type="button" class="chip" data-chip="spine" aria-pressed="false">Spine</button><button type="button" class="chip" data-chip="nerve" aria-pressed="false">Nerves</button><button type="button" class="chip" data-chip="child" aria-pressed="false">Children</button>
       </div>
     </div>
-    <div class="cond-group" data-group="brain" id="group-brain">
-      <div class="group-head"><div><h2 class="group-title">Brain</h2><p class="group-desc">Tumours, bleeds, fluid problems, strokes and injuries of the brain and skull.</p></div></div>
-      <div class="card-grid stagger"><a class="card cond-card " href="conditions/brain-aneurysm.html" data-area="brain" data-search="brain aneurysm a small bulge in a weak spot of a blood vessel in the brain. most never burst.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Brain aneurysm</h3>
-  <p>A small bulge in a weak spot of a blood vessel in the brain. Most never burst.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/brain-tumours.html" data-area="brain" data-search="brain tumours an abnormal growth of cells in or around the brain. many are not cancer.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Brain tumours</h3>
-  <p>An abnormal growth of cells in or around the brain. Many are not cancer.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/chiari-malformation.html" data-area="brain" data-search="chiari malformation the lowest part of the brain sits too low, blocking fluid flow at the base of the skull.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Chiari malformation</h3>
-  <p>The lowest part of the brain sits too low, blocking fluid flow at the base of the skull.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/head-injury.html" data-area="brain" data-search="head injury from a mild concussion to bleeding inside the skull. knowing the warning signs matters.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Head injury</h3>
-  <p>From a mild concussion to bleeding inside the skull. Knowing the warning signs matters.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/headache.html" data-area="brain" data-search="headache primary, secondary and referred headaches: what each feels like, the warning signs, and when to see a specialist.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Headache</h3>
-  <p>Primary, secondary and referred headaches: what each feels like, the warning signs, and when to see a specialist.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/hydrocephalus.html" data-area="brain" data-search="hydrocephalus a build-up of fluid inside the brain that raises pressure. it can affect any age.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Hydrocephalus</h3>
-  <p>A build-up of fluid inside the brain that raises pressure. It can affect any age.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/neurocysticercosis.html" data-area="brain" data-search="neurocysticercosis cysts of the pork tapeworm in the brain. they can cause seizures, and are usually treatable.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Neurocysticercosis</h3>
-  <p>Cysts of the pork tapeworm in the brain. They can cause seizures, and are usually treatable.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/parkinsons-dbs.html" data-area="brain" data-search="parkinson&#x27;s disease and dbs tremor, stiffness and slowness, and how deep brain stimulation can help.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Parkinson's disease and DBS</h3>
-  <p>Tremor, stiffness and slowness, and how deep brain stimulation can help.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/pituitary-tumour.html" data-area="brain" data-search="pituitary tumour a usually benign growth of the hormone gland below the brain. it can affect vision and hormones.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Pituitary tumour</h3>
-  <p>A usually benign growth of the hormone gland below the brain. It can affect vision and hormones.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/stroke.html" data-area="brain" data-search="stroke a blocked or burst blood vessel in the brain. every minute counts.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Stroke</h3>
-  <p>A blocked or burst blood vessel in the brain. Every minute counts.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/trigeminal-neuralgia.html" data-area="brain" data-search="trigeminal neuralgia sudden, severe, electric-shock-like pain in one side of the face.">
-  <span class="tag tag-brain">Brain</span>
-  <h3>Trigeminal neuralgia</h3>
-  <p>Sudden, severe, electric-shock-like pain in one side of the face.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a></div>
-    </div><div class="cond-group" data-group="spine" id="group-spine">
-      <div class="group-head"><div><h2 class="group-title">Spine</h2><p class="group-desc">Problems of the discs, bones, joints and spinal cord in the neck and back.</p></div></div>
-      <div class="card-grid stagger"><a class="card cond-card " href="conditions/cauda-equina-syndrome.html" data-area="spine" data-search="cauda equina syndrome a spinal emergency where nerves controlling the bladder and bowel are squeezed.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Cauda equina syndrome</h3>
-  <p>A spinal emergency where nerves controlling the bladder and bowel are squeezed.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/cervical-myelopathy.html" data-area="spine" data-search="cervical myelopathy pressure on the spinal cord in the neck, causing clumsy hands and unsteady walking.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Cervical myelopathy</h3>
-  <p>Pressure on the spinal cord in the neck, causing clumsy hands and unsteady walking.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/cervical-radiculopathy.html" data-area="spine" data-search="cervical radiculopathy a pinched nerve in the neck, causing pain, numbness or weakness down one arm.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Cervical radiculopathy</h3>
-  <p>A pinched nerve in the neck, causing pain, numbness or weakness down one arm.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/lumbar-canal-stenosis.html" data-area="spine" data-search="lumbar canal stenosis narrowing of the spinal canal in the lower back, causing leg pain when walking.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Lumbar canal stenosis</h3>
-  <p>Narrowing of the spinal canal in the lower back, causing leg pain when walking.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/osteoporotic-spine-fracture.html" data-area="spine" data-search="osteoporotic spine fracture a vertebra weakened by thin bones collapses, often after a minor fall or even a cough.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Osteoporotic spine fracture</h3>
-  <p>A vertebra weakened by thin bones collapses, often after a minor fall or even a cough.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/slipped-disc.html" data-area="spine" data-search="slipped disc and sciatica a disc pressing on a nerve, often causing leg pain, tingling or numbness.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Slipped disc and sciatica</h3>
-  <p>A disc pressing on a nerve, often causing leg pain, tingling or numbness.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/spinal-tuberculosis.html" data-area="spine" data-search="spinal tuberculosis a tb infection of the spine. common in india, and treatable with medicines.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Spinal tuberculosis</h3>
-  <p>A TB infection of the spine. Common in India, and treatable with medicines.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/spondylolisthesis.html" data-area="spine" data-search="spondylolisthesis one vertebra slipping forward on the one below, which can squeeze the nerves.">
-  <span class="tag tag-spine">Spine</span>
-  <h3>Spondylolisthesis</h3>
-  <p>One vertebra slipping forward on the one below, which can squeeze the nerves.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a></div>
-    </div><div class="cond-group" data-group="nerve" id="group-nerve">
-      <div class="group-head"><div><h2 class="group-title">Nerves</h2><p class="group-desc">Nerves squeezed or irritated on their way to the arms, hands and legs.</p></div></div>
-      <div class="card-grid stagger"><a class="card cond-card " href="conditions/brachial-plexus-injury.html" data-area="nerve" data-search="brachial plexus injury injury to the network of nerves between the neck and the arm, often after a motorcycle crash or during birth.">
-  <span class="tag tag-nerve">Nerves</span>
-  <h3>Brachial plexus injury</h3>
-  <p>Injury to the network of nerves between the neck and the arm, often after a motorcycle crash or during birth.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/carpal-tunnel-syndrome.html" data-area="nerve" data-search="carpal tunnel syndrome a squeezed nerve at the wrist causing tingling and numbness in the fingers, often at night.">
-  <span class="tag tag-nerve">Nerves</span>
-  <h3>Carpal tunnel syndrome</h3>
-  <p>A squeezed nerve at the wrist causing tingling and numbness in the fingers, often at night.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a></div>
-    </div><div class="cond-group" data-group="child" id="group-child">
-      <div class="group-head"><div><h2 class="group-title">Children</h2><p class="group-desc">Conditions present from birth or found in babies and young children.</p></div></div>
-      <div class="card-grid stagger"><a class="card cond-card " href="conditions/craniosynostosis.html" data-area="child" data-search="craniosynostosis when the joints of a baby&#x27;s skull fuse too early, giving the head an unusual shape.">
-  <span class="tag tag-child">Children</span>
-  <h3>Craniosynostosis</h3>
-  <p>When the joints of a baby's skull fuse too early, giving the head an unusual shape.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a><a class="card cond-card " href="conditions/spina-bifida.html" data-area="child" data-search="spina bifida the back of the spine does not close fully before birth. severity ranges from harmless to serious.">
-  <span class="tag tag-child">Children</span>
-  <h3>Spina bifida</h3>
-  <p>The back of the spine does not close fully before birth. Severity ranges from harmless to serious.</p>
-  <span class="card-link">Read more <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</a></div>
-    </div>
-    <p class="no-results" hidden>No conditions match your search. Try a different word, use the <a href="search.html">site search</a>, or <a href="contact.html">get in touch</a>.</p>
-    <p class="small dir-note">A symptom can have many causes. These guides explain conditions, not your own diagnosis. If you are worried about a symptom, see a doctor, and for warning signs, read <a href="resources/emergency-warning-signs.html">when to get emergency help</a>.</p>
-  </div>
-</section>
-<section class="section section-alt"><div class="wrap"><div class="section-head"><h2>More ways to learn</h2></div><div class="card-grid card-grid-4 stagger"><a class="card explore-card" href="glossary.html"><h3>Glossary</h3><p>Plain meanings for words in reports and letters.</p><span class="card-link">Open <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="card explore-card" href="cards.html"><h3>Warning-sign cards</h3><p>Print or save the signs that need urgent help.</p><span class="card-link">Open <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="card explore-card" href="history.html"><h3>History of neurosurgery</h3><p>From trephined skulls to navigation in theatre.</p><span class="card-link">Open <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></section>
-<section class="cta-band reveal">
-  <div class="wrap cta-inner">
-    <div>
-      <h2>Can't find a condition?</h2>
-      <p>This directory covers common conditions and will grow over time. If there is a topic you would like explained, email me.</p>
-    </div>
-    <div class="cta-actions">
-      <a class="btn" href="mailto:insulaneurosciences@gmail.com"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Send an email</a>
-      <a class="btn btn-ghost" href="contact.html">Contact details</a>
+    <div class="with-plate">
+      <div>
+      <section class="cond-group" data-group="brain" id="group-brain"><h2 class="group-title">Brain</h2><div class="index"><a class="index-row cond-card" href="conditions/brain-aneurysm.html" data-area="brain" data-search="brain aneurysm a small bulge in weak spot of blood vessel the most never burst is part wall little like on tyre aneurysms and many are found by chance scan done for another reason symptoms an that has not usually causes no at all occasionally larger one presses nerve which can cause drooping eyelid double vision or pain above behind eye typically sudden extremely severe headache often described as worst one&#x27;s life reaching full strength within seconds to a minute it may come with vomiting stiff neck sensitivity to light confusion collapse" data-plate="assets/img/plates/brain-aneurysm.webp"><div><h3>Brain aneurysm</h3></div><p>A small bulge in a weak spot of a blood vessel in the brain. Most never burst.</p></a>
+<a class="index-row cond-card" href="conditions/brain-tumours.html" data-area="brain" data-search="brain tumours an abnormal growth of cells in or around the many are not cancer a tumour is tissues it word sounds frightening but vary enormously and slow growing common symptoms depend mostly on where how big they can include headaches that new keep getting worse morning with vomiting seizure fit weakness numbness one side body changes vision speech memory behaviour personality problems balance coordination each these has possible causes most caused by serious first pattern headache any persists worsens deserves medical check" data-plate="assets/img/plates/brain-tumours.webp"><div><h3>Brain tumours</h3></div><p>An abnormal growth of cells in or around the brain. Many are not cancer.</p></a>
+<a class="index-row cond-card" href="conditions/chiari-malformation.html" data-area="brain" data-search="chiari malformation the lowest part of brain sits too low blocking fluid flow at base skull in a cerebellum called tonsils extends down through opening into top spinal canal many people have no symptoms but some need surgery to make more room headache back head or neck typically brought on by coughing sneezing laughing straining dizziness unsteadiness poor coordination difficulty swallowing hoarse voice with syrinx numbness tingling weakness hands and arms often loss temperature feeling sometimes curving spine scoliosis malformations are found chance scans never cause" data-plate="assets/img/plates/chiari-malformation.webp"><div><h3>Chiari malformation</h3></div><p>The lowest part of the brain sits too low, blocking fluid flow at the base of the skull.</p></a>
+<a class="index-row cond-card" href="conditions/head-injury.html" data-area="brain" data-search="head injury from a mild concussion to bleeding inside the skull knowing warning signs matters can range bump serious damage most are and get better on their own but some need urgent care sometimes hours or even weeks after" data-plate="assets/img/plates/head-injury.webp"><div><h3>Head injury</h3></div><p>From a mild concussion to bleeding inside the skull. Knowing the warning signs matters.</p></a>
+<a class="index-row cond-card" href="conditions/headache.html" data-area="brain" data-search="headache primary secondary and referred headaches what each feels like the warning signs when to see a specialist almost everyone has most are not dangerous caused by itself such as tension type or migraine few sign of another problem that needs treatment knowing tells you do next" data-plate="assets/img/plates/headache.webp"><div><h3>Headache</h3></div><p>Primary, secondary and referred headaches: what each feels like, the warning signs, and when to see a specialist.</p></a>
+<a class="index-row cond-card" href="conditions/hydrocephalus.html" data-area="brain" data-search="hydrocephalus a build up of fluid inside the brain that raises pressure it can affect any age means normally makes and drains clear all time when drainage is blocked or slowed collects rises symptoms in babies head grows unusually fast bulging soft spot on vomiting sleepiness irritability eyes seem fixed downward older children adults headache nausea blurred vision drowsiness confusion normal classically causes three things together difficulty walking often with shuffling gait trouble controlling bladder memory thinking problems sometimes mistaken for ageing dementia which matters because be treated" data-plate="assets/img/plates/hydrocephalus.webp"><div><h3>Hydrocephalus</h3></div><p>A build-up of fluid inside the brain that raises pressure. It can affect any age.</p></a>
+<a class="index-row cond-card" href="conditions/neurocysticercosis.html" data-area="brain" data-search="neurocysticercosis cysts of the pork tapeworm in brain they can cause seizures and are usually treatable is an infection with larval stage it one most common causes fits india people very symptoms symptom often starting part body or causing brief jerking headaches rarely when block flow fluid severe headache vomiting drowsiness from raised pressure hydrocephalus many have no at all" data-plate="assets/img/plates/neurocysticercosis.webp"><div><h3>Neurocysticercosis</h3></div><p>Cysts of the pork tapeworm in the brain. They can cause seizures, and are usually treatable.</p></a>
+<a class="index-row cond-card" href="conditions/parkinsons-dbs.html" data-area="brain" data-search="parkinson&#x27;s disease and dbs tremor stiffness slowness how deep brain stimulation can help is a slowly progressive condition of the that affects movement it treated mainly with medicines but for some people neurosurgical treatment called make big difference symptoms typically at rest often starting in one hand muscles small handwriting quieter voice less facial expression shuffling walk problems balance later on non such as loss smell constipation acting out dreams low mood sleep which begin years earlier" data-plate="assets/img/plates/parkinsons-dbs.webp"><div><h3>Parkinson's disease and DBS</h3></div><p>Tremor, stiffness and slowness, and how deep brain stimulation can help.</p></a>
+<a class="index-row cond-card" href="conditions/pituitary-tumour.html" data-area="brain" data-search="pituitary tumour a usually benign growth of the hormone gland below brain it can affect vision and hormones is size pea that sits in small cup bone beneath controls many body&#x27;s most tumours adenomas are not cancer be treated very effectively symptoms from pressure gradual loss outer edges both eyes often first noticed when bumping into things headaches too much depending on type prolactin irregular or absent periods milk breasts low sex drive erectile problems acromegaly growing hands feet jaw coarse facial features sweating acth cushing&#x27;s disease weight gain around middle rounded face high blood diabetes thin skin little tiredness feeling cold mood" data-plate="assets/img/plates/pituitary-tumour.webp"><div><h3>Pituitary tumour</h3></div><p>A usually benign growth of the hormone gland below the brain. It can affect vision and hormones.</p></a>
+<a class="index-row cond-card" href="conditions/stroke.html" data-area="brain" data-search="stroke a blocked or burst blood vessel in the brain every minute counts happens when supply to part of is suddenly cut off either by clot blocking an artery bursting it medical emergency and faster treatment starts more can be saved recognising think fast f ace has one side face drooped they smile evenly rms lift both arms keep them there s peech their speech slurred muddled have lost t ime call immediately note time symptoms started other sudden include loss vision double severe dizziness with unsteadiness confusion headache" data-plate="assets/img/plates/stroke.webp"><div><h3>Stroke</h3></div><p>A blocked or burst blood vessel in the brain. Every minute counts.</p></a>
+<a class="index-row cond-card" href="conditions/trigeminal-neuralgia.html" data-area="brain" data-search="trigeminal neuralgia sudden severe electric shock like pain in one side of the face causes attacks sharp many people first see a dentist because can feel toothache symptoms stabbing or cheek jaw teeth gums lips around eye usually on lasting from second to about two minutes sometimes rapid clusters triggered by light touch chewing talking brushing shaving breeze free periods between which last weeks months" data-plate="assets/img/plates/trigeminal-neuralgia.webp"><div><h3>Trigeminal neuralgia</h3></div><p>Sudden, severe, electric-shock-like pain in one side of the face.</p></a></div></section>
+<section class="cond-group" data-group="spine" id="group-spine"><h2 class="group-title">Spine</h2><div class="index"><a class="index-row cond-card" href="conditions/cauda-equina-syndrome.html" data-area="spine" data-search="cauda equina syndrome a spinal emergency where nerves controlling the bladder and bowel are squeezed is it needs to be assessed in hospital same day because delay can cause permanent problems with sexual function warning signs numbness or altered feeling around groin genitals buttocks inner thighs area that would touch saddle new difficulty passing urine not being able feel when full loss of control weakness both legs often back pain sciatica any one first three especially alongside leg assessment" data-plate="assets/img/plates/cauda-equina-syndrome.webp"><div><h3>Cauda equina syndrome</h3></div><p>A spinal emergency where nerves controlling the bladder and bowel are squeezed.</p></a>
+<a class="index-row cond-card" href="conditions/cervical-myelopathy.html" data-area="spine" data-search="cervical myelopathy pressure on the spinal cord in neck causing clumsy hands and unsteady walking happens when is squeezed it often develops slowly can be mistaken for normal ageing so easy to miss symptoms difficulty with buttons writing or picking up small objects dropping things poor balance numbness tingling sometimes changes bladder control pain may mild absent" data-plate="assets/img/plates/cervical-myelopathy.webp"><div><h3>Cervical myelopathy</h3></div><p>Pressure on the spinal cord in the neck, causing clumsy hands and unsteady walking.</p></a>
+<a class="index-row cond-card" href="conditions/cervical-radiculopathy.html" data-area="spine" data-search="cervical radiculopathy a pinched nerve in the neck causing pain numbness or weakness down one arm means root is being squeezed usually by disc bulge bony spur it causes tingling travelling each supplies its own strip of so pattern symptoms shows which affected sharp burning aching spreading from into shoulder blade and hand often worse than particular fingers movements such as lifting bending straightening elbow gripping that eases when you rest your on top head" data-plate="assets/img/plates/cervical-radiculopathy.webp"><div><h3>Cervical radiculopathy</h3></div><p>A pinched nerve in the neck, causing pain, numbness or weakness down one arm.</p></a>
+<a class="index-row cond-card" href="conditions/lumbar-canal-stenosis.html" data-area="spine" data-search="lumbar canal stenosis narrowing of the spinal in lower back causing leg pain when walking means space for nerves has become narrower usually because age related wear it typically causes or heaviness legs standing symptoms numbness weakness buttocks and that comes on with relief from sitting down bending forward many people notice they can walk further leaning a shopping trolley distance gradually gets shorter" data-plate="assets/img/plates/lumbar-canal-stenosis.webp"><div><h3>Lumbar canal stenosis</h3></div><p>Narrowing of the spinal canal in the lower back, causing leg pain when walking.</p></a>
+<a class="index-row cond-card" href="conditions/osteoporotic-spine-fracture.html" data-area="spine" data-search="osteoporotic spine fracture a vertebra weakened by thin bones collapses often after minor fall or even cough with osteoporosis become and fragile can crack collapse lifting something sometimes no clear injury at all it is common cause of sudden back pain in older people warning sign that the need treatment symptoms usually middle lower worse when standing walking eased lying down loss height gradually stooped rounded several fractures some little are found chance on an x ray" data-plate="assets/img/plates/osteoporotic-spine-fracture.webp"><div><h3>Osteoporotic spine fracture</h3></div><p>A vertebra weakened by thin bones collapses, often after a minor fall or even a cough.</p></a>
+<a class="index-row cond-card" href="conditions/slipped-disc.html" data-area="spine" data-search="slipped disc and sciatica a pressing on nerve often causing leg pain tingling or numbness &#x27;slipped disc&#x27; is common cause of back despite the name nothing actually slips out place most people get better without an operation symptoms that worse than sometimes reaching foot pins needles in weakness when sitting bending coughing sneezing" data-plate="assets/img/plates/slipped-disc.webp"><div><h3>Slipped disc and sciatica</h3></div><p>A disc pressing on a nerve, often causing leg pain, tingling or numbness.</p></a>
+<a class="index-row cond-card" href="conditions/spinal-tuberculosis.html" data-area="spine" data-search="spinal tuberculosis a tb infection of the spine common in india and treatable with medicines is bones it develops slowly right treatment most people recover well symptoms back or neck pain that builds up over weeks months often worse at night fever sweats weight loss tiredness later visible hump bend weakness numbness tingling legs if nerves are affected" data-plate="assets/img/plates/spinal-tuberculosis.webp"><div><h3>Spinal tuberculosis</h3></div><p>A TB infection of the spine. Common in India, and treatable with medicines.</p></a>
+<a class="index-row cond-card" href="conditions/spondylolisthesis.html" data-area="spine" data-search="spondylolisthesis one vertebra slipping forward on the below which can squeeze nerves means has slipped over it many people with a slip have little or no trouble but cause back pain and to legs symptoms lower often worse standing activity leg heaviness numbness tingling walking eased by sitting bending shooting down if nerve root is pinched tight hamstring muscles in younger" data-plate="assets/img/plates/spondylolisthesis.webp"><div><h3>Spondylolisthesis</h3></div><p>One vertebra slipping forward on the one below, which can squeeze the nerves.</p></a></div></section>
+<section class="cond-group" data-group="nerve" id="group-nerve"><h2 class="group-title">Nerves</h2><div class="index"><a class="index-row cond-card" href="conditions/brachial-plexus-injury.html" data-area="nerve" data-search="brachial plexus injury to the network of nerves between neck and arm often after a motorcycle crash or during birth is that runs from behind collarbone into armpit controls whole when it stretched torn pulled spinal cord part all can become weak numb painful some injuries recover on their own others need surgery timing matters symptoms weakness paralysis shoulder elbow wrist hand depending which roots are injured numbness loss feeling in pain burning crushing felt an also especially common avulsion droopy eyelid small pupil same side horner&#x27;s syndrome suggests lowest root has been baby lies still by doesn&#x27;t move as much other may not use" data-plate="assets/img/plates/brachial-plexus-injury.webp"><div><h3>Brachial plexus injury</h3></div><p>Injury to the network of nerves between the neck and the arm, often after a motorcycle crash or during birth.</p></a>
+<a class="index-row cond-card" href="conditions/carpal-tunnel-syndrome.html" data-area="nerve" data-search="carpal tunnel syndrome a squeezed nerve at the wrist causing tingling and numbness in fingers often night is most common trapped median as it passes through narrow pain hand typically symptoms or pins needles thumb index middle half of ring finger that wake you ease when shake hang can spread up forearm clumsiness dropping things later weakness wasting muscle base little usually not affected which helps to tell apart from neck" data-plate="assets/img/plates/carpal-tunnel-syndrome.webp"><div><h3>Carpal tunnel syndrome</h3></div><p>A squeezed nerve at the wrist causing tingling and numbness in the fingers, often at night.</p></a></div></section>
+<section class="cond-group" data-group="child" id="group-child"><h2 class="group-title">Children</h2><div class="index"><a class="index-row cond-card" href="conditions/craniosynostosis.html" data-area="child" data-search="craniosynostosis when the joints of a baby&#x27;s skull fuse too early giving head an unusual shape is made several bony plates joined by flexible seams called sutures in one or more cannot grow normally at that seam so it grows other directions and takes on characteristic signs noticed birth first months such as long narrow pointed forehead flattened side hard ridge along suture soft spot fontanelle closes rarely raised pressure irritability vomiting poor feeding" data-plate="assets/img/plates/craniosynostosis.webp"><div><h3>Craniosynostosis</h3></div><p>When the joints of a baby's skull fuse too early, giving the head an unusual shape.</p></a>
+<a class="index-row cond-card" href="conditions/spina-bifida.html" data-area="child" data-search="spina bifida the back of spine does not close fully before birth severity ranges from harmless to serious means bony arch at one or more vertebrae did properly during first month pregnancy it a hidden gap that causes no problems an open defect involving spinal cord which needs surgery soon after effects in myelomeningocele depend on level and may include weakness paralysis legs reduced feeling with bladder bowel control hydrocephalus build up fluid brain many babies often needing shunt chiari type malformation base foot hip curved" data-plate="assets/img/plates/spina-bifida.webp"><div><h3>Spina bifida</h3></div><p>The back of the spine does not close fully before birth. Severity ranges from harmless to serious.</p></a></div></section>
+
+      <p class="no-results" hidden>No conditions match your search. Try a different word, use the <a href="search.html">site search</a>, or <a href="contact.html">get in touch</a>.</p>
+      <p class="small dir-note">A symptom can have many causes. These guides explain conditions, not your own diagnosis. If you are worried about a symptom, see a doctor, and for warning signs, read <a href="resources/emergency-warning-signs.html">when to get emergency help</a>.</p>
+      </div>
+      <figure class="peek dark" data-peek><img src="assets/img/plates/brain-aneurysm.webp" width="900" height="900" alt="" loading="lazy"><figcaption>Brain aneurysm</figcaption></figure>
     </div>
   </div>
 </section>
@@ -238,7 +119,7 @@
           <img src="assets/img/logo-mark-96.png" width="40" height="40" alt="" loading="lazy">
           <span class="brand-text"><span class="brand-name">Insula</span> <span class="brand-sub">Neurosciences</span></span>
         </a>
-        <p>Clear, honest information about the brain, spine and nerves.</p>
+        <p>Guides to the brain, spine and nerves, written by Dr Jemish Mayani.</p>
         <a class="footer-mail" href="mailto:insulaneurosciences@gmail.com"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>insulaneurosciences@gmail.com</a>
         <a class="footer-mail" href="https://www.instagram.com/insula.neurosciences/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="11.6" cy="4.4" r=".9" fill="currentColor"/></svg>@insula.neurosciences</a>
       </div>
@@ -258,10 +139,10 @@
     <p class="footer-note">The information on this website is general and educational. It is not a substitute for advice from a doctor who knows your situation. In an emergency, call <strong>112</strong> or go to your nearest emergency department.</p>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Dr Jemish Mayani, Insula Neurosciences</span>
-      <span>Brain, spine, health</span>
+      <span>Anatomy models: <a href="https://lifesciencedb.jp/bp3d/" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></span>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=20261227c" defer></script>
 </body>
 </html>

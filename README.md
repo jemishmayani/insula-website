@@ -5,7 +5,7 @@ The website of Dr Jemish Mayani. It's a static site with no database, no backend
 ## What's inside
 
 ```
-index.html              Home: an interactive story about the nervous system
+index.html              Home
 about.html              About
 neurosurgery.html       Neurosurgery
 spine.html              Spine
@@ -23,9 +23,10 @@ privacy.html            Privacy policy
 disclaimer.html         Medical disclaimer
 404.html                "Page not found"
 assets/css/style.css    All styling, including the colour palette
-assets/js/main.js       Animations, interactions, search and card printing
+assets/js/main.js       Figures, search and card printing
 assets/js/search-index.js  The search index (all pages and glossary terms)
 assets/img/             Logo, favicon, portrait, social preview image
+assets/img/plates/      One drawing per page, from the Insula library (BodyParts3D, CC BY 4.0)
 
 robots.txt              For search engines, with the sitemap address
 sitemap.xml             List of every page, for search engines
@@ -33,6 +34,14 @@ sitemap.xml             List of every page, for search engines
 ```
 
 All links between pages are relative, so the site works at a custom domain and under a GitHub repository subpath (`username.github.io/repo-name/`) without changes.
+
+---
+
+## Editing the December 2026 design
+
+- **Add your own note to a guide.** Open the guide and search for `YOUR NOTE`. Write your text, then delete the first and last lines of that comment.
+- **Light and dark themes.** The colours are at the top of `assets/css/style.css`: `:root` is light, `html[data-theme="dark"]` is dark. A first visit follows the device setting, and the switch in the header saves the visitor's choice.
+- **Change a drawing.** Replace the file with the same name in `assets/img/plates/` (square, transparent background).
 
 ---
 
