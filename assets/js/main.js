@@ -722,14 +722,14 @@
         var put = function () {
           wait = setTimeout(function () {
             if (cur !== next) return;
-            art.querySelectorAll('img').forEach(function (i) { i.removeAttribute('width'); i.removeAttribute('height'); i.src = dir + next + (i.classList.contains('th-dark') ? '-dark' : '-light') + '.webp'; });
+            art.querySelectorAll('img').forEach(function (i) { i.removeAttribute('width'); i.removeAttribute('height'); i.src = dir + next + (i.classList.contains('th-dark') ? '-dark' : '-light') + '.webp?v=20261227g'; });
             name.textContent = r.querySelector('h3').textContent;
             cap.textContent = r.dataset.cap;
             box.classList.remove('changing');
           }, reduce ? 0 : 160);
         };
         pre.onload = pre.onerror = put;
-        pre.src = dir + next + '-' + theme + '.webp';
+        pre.src = dir + next + '-' + theme + '.webp?v=20261227g';
       };
       box.parentNode.addEventListener('pointerover', show);
       box.parentNode.addEventListener('focusin', show);
