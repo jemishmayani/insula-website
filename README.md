@@ -26,7 +26,7 @@ assets/css/style.css    All styling, including the colour palette
 assets/js/main.js       Figures, search and card printing
 assets/js/search-index.js  The search index (all pages and glossary terms)
 assets/img/             Logo, favicon, portrait, social preview image
-assets/img/plates/      One drawing per page, from the Insula library (BodyParts3D, CC BY 4.0)
+assets/img/atlas/       One drawing per page in two versions, -light and -dark (Insula library 3.1; BodyParts3D, CC BY 4.0)
 
 robots.txt              For search engines, with the sitemap address
 sitemap.xml             List of every page, for search engines
@@ -41,7 +41,7 @@ All links between pages are relative, so the site works at a custom domain and u
 
 - **Add your own note to a guide.** Open the guide and search for `YOUR NOTE`. Write your text, then delete the first and last lines of that comment.
 - **Light and dark themes.** The colours are at the top of `assets/css/style.css`: `:root` is light, `html[data-theme="dark"]` is dark. A first visit follows the device setting, and the switch in the header saves the visitor's choice.
-- **Change a drawing.** Replace the file with the same name in `assets/img/plates/` (square, transparent background).
+- **Change a drawing.** Replace the two files with the same name in `assets/img/atlas/`, one ending in `-light` and one in `-dark` (transparent background).
 
 ---
 

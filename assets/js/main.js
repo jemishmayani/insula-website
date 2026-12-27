@@ -709,16 +709,37 @@
      under the pointer or keyboard focus.
      ================================================================= */
   function peek() {
-    document.querySelectorAll('[data-peek]').forEach(function (fig) {
-      var img = fig.querySelector('img'), cap = fig.querySelector('figcaption');
+    document.querySelectorAll('[data-peek]').forEach(function (box) {
+      var art = box.querySelector('.peek-art'), name = box.querySelector('.peek-name'), cap = box.querySelector('.peek-cap');
+      var dir = box.dataset.root, cur = null, wait = null;
       var show = function (e) {
         var r = e.target.closest && e.target.closest('[data-plate]');
-        if (!r || img.getAttribute('src') === r.dataset.plate) return;
-        img.src = r.dataset.plate;
-        cap.textContent = r.querySelector('h3').textContent;
+        if (!r || cur === r.dataset.plate) return;
+        cur = r.dataset.plate;
+        var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', next = cur, pre = new Image();
+        clearTimeout(wait);
+        box.classList.add('changing');
+        var put = function () {
+          wait = setTimeout(function () {
+            if (cur !== next) return;
+            art.querySelectorAll('img').forEach(function (i) { i.removeAttribute('width'); i.removeAttribute('height'); i.src = dir + next + (i.classList.contains('th-dark') ? '-dark' : '-light') + '.webp'; });
+            name.textContent = r.querySelector('h3').textContent;
+            cap.textContent = r.dataset.cap;
+            box.classList.remove('changing');
+          }, reduce ? 0 : 160);
+        };
+        pre.onload = pre.onerror = put;
+        pre.src = dir + next + '-' + theme + '.webp';
       };
-      fig.parentNode.addEventListener('pointerover', show);
-      fig.parentNode.addEventListener('focusin', show);
+      box.parentNode.addEventListener('pointerover', show);
+      box.parentNode.addEventListener('focusin', show);
+    });
+    /* fetch the other theme's drawings once the page is idle, so the switch is seamless */
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var other = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.querySelectorAll('.plate img.th-' + other + ',.atlas image.th-' + other).forEach(function (i) { new Image().src = i.getAttribute('src') || i.getAttribute('href'); });
+      }, 1500);
     });
   }
 
